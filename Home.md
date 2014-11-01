@@ -1,4 +1,4 @@
-``Welcome to the mermaid wiki!
+#Welcome to the mermaid wiki!
 
 Ever wanted to simplify documentation and avoid heavy tools like visio when explaining your code?
 
