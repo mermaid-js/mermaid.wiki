@@ -89,3 +89,32 @@ graph LR;
 ```
 
 ![Node with styles](http://www.sveido.com/mermaid/img/ex9.png)
+
+## Links between nodes
+
+Nodes can be connected with links/edges. It is possible to have different types of links or attach a text string to a link.
+
+### A link with arrow head
+```
+A-->B;
+```
+
+![Link with arrowhead](http://www.sveido.com/mermaid/img/ex4.png)
+
+### An open link
+
+```
+A---B;
+```
+
+![Open link](http://www.sveido.com/mermaid/img/ex10.png)
+
+### Text on links
+
+```
+A---|This is the text|B;
+```
+
+![Text on links](http://www.sveido.com/mermaid/img/ex11.png)
+
+
