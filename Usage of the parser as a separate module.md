@@ -1,4 +1,4 @@
-## Usage of the parser as a seperate module
+## Usage of the parser as a separate module
 
 ### Setup
 ```
