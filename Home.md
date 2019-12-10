@@ -1,4 +1,4 @@
-[A new project site](https://mermaidjs.github.io) has been created as this introduces the possibility to run mermaid in the documentation pages. Read more there:
+[A new project site](https://mermaidjs.github.io) has been created as this introduces the possibility of running mermaid in the documentation pages. Read more there:
 
 * [Usage](https://mermaidjs.github.io/#/usage)
 * [Flowchart syntax](https://mermaidjs.github.io/#/flowchart)
