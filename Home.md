@@ -4,6 +4,8 @@
 * [Flowchart syntax](https://mermaidjs.github.io/#/flowchart)
 * [Sequence diagram syntax](https://mermaidjs.github.io/#/sequenceDiagram)
 * [Mermaid client](https://mermaidjs.github.io/#/mermaidCLI)
+* [Top JS courses](https://skillcombo.com/topic/javascript/)
+
 
 This makes it a little more difficult to update documentation but it is worth the effort. I really encourage a communal approach to writing documentation as this makes them much better, covering more perspectives.
 
