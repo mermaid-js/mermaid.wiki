@@ -191,7 +191,9 @@ Here you can se this rendered:
 
 <img width="295" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/f5ee7304-238c-48c5-9bc0-b477d7b3dbbe">
 
+**The default width for a block is 1**. In the example below A will use half of the space.
 ```
-UserInterface("User Interface (WPF, HTML5/CSS3, Swing)"):3
+block
+   columns 2
+   A
 ```
-But in that very example it must be omitted, I think the default behavior should be 'max' (or may be 'min'), depending on graph properties. And that is not obvious what to do in case if one line contains 2 elements and the other contains 3. Perhaps we need a percentage. If a child block is only one, that its width is 100%. If there are 2 blocks, and they have like width modifiers set to 1 and 3 respectively, than their width is 25% and 75%. By default that modifier should be equal to 1. Or may be we need to support any other css / svg attributes
