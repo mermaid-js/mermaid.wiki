@@ -83,6 +83,19 @@ block
   block2["Block 2"]
 ```
 
+## Edges
+
+The edges works as they do in flowcharts. From one node to the other based on the id. There will be no auto-layout but a a line from one node to the other.
+
+```
+block
+  A --> B
+```
+Would render like this:
+
+<img width="398" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/705b11d0-3395-4955-aa92-8628a4258278">
+
+
 ## Auto columns
 
 Amount of columns are automatically calculated. So specifying it is redundant unless you specifically want to set to a value. This could for instance be the case where you want a block to take half of the space. The default state is `columns auto`.
@@ -197,3 +210,7 @@ block
    columns 2
    A
 ```
+
+## classDef
+
+These statements should work in the same way as in flowcharts
