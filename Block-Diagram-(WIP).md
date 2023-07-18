@@ -74,3 +74,30 @@ block
   ^==v
   block2[Block 2]
 ```
+
+## Auto columns
+
+Amount of columns are automatically calculated. So specifying it is redundant.
+
+The only scenario where we would need to specify this `columns 'H'` is where we have some other default for the whole graph, e.g.
+```js
+mermaid.initialize({
+  theme: 'default',
+  block: {
+    columns: 3,
+  },
+});
+```
+and only then we would redefine this behavior for specific bock
+```
+block-beta
+
+block
+  block app
+    columns auto %% or
+    columns H %% or
+    columns 5 
+  end
+end
+```
+**I found `auto` keyword to be more descriptive than `H` letter.** May be `columns 0` is ok as a default value too
