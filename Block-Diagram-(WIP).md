@@ -54,7 +54,7 @@ block
 
 ### Block Arrows
 
-This differs from regular edges
+This differs from regular edges as the arrow is really a block.
 
 <img width="455" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/1351fec0-71bf-43d8-bae2-4a8b444b1a12">
 
