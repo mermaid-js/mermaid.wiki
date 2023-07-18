@@ -28,13 +28,22 @@ block
   block1["Block 1"]
   block2["Block 2"]
 ```
+or
+```
+block
+  direction TB
+  block1["Block 1"]
+  block2["Block 2"]
+```
+
+
 ### Different widths
 
 <img width="427" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/b189c00b-e5c0-4d79-a5c1-8af426fd2e0f">
 
 ```
 block
-  columns 1
+  direction TB
   block1["Block 1"]
   
   block
@@ -51,15 +60,15 @@ This differs from regular edges
 
 ```
 block
-  columns 3
+  direction LR
   block1["Block 1"]
-  <1,1>
+  <=1,1=>
   block2["Block 2"]
 ```
 or (equivalent)
 ```
 block
-  columns 3
+  direction LR
   block1["Block 1"] <=1,1=>  block2["Block 2"]
 ```
 ### Vertical arrow
@@ -68,7 +77,7 @@ block
 
 ```
 block
-  columns 1
+  direction TB
   block1["Block 1"]
   <=1,1=>
   block2["Block 2"]
