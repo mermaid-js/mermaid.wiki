@@ -173,6 +173,21 @@ block
    A:2 B
 ```
 
+If you have discrepancies the missing blocks are empty. For instance in the following block diagram you have full width block followed with another row with one block, B, using 2/3 of the width:
+```
+block
+   direction TB
+   A
+   block
+     columns 3
+     B:2
+   end
+```
+Here you can se this rendered:
+<img width="295" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/f5ee7304-238c-48c5-9bc0-b477d7b3dbbe">
+
+
+
 <img width="452" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/86475ee9-7511-4205-9791-71c8d7023250">
 
 ```
