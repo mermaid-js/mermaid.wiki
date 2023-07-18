@@ -211,6 +211,31 @@ block
    A
 ```
 
+## Space
+
+Sometimes you might want to insert an empty block that still use space. This can be facilitated using a space block. as per the following example:
+
+```
+block
+   block
+     spece:2 id1["X"]
+   end
+   block
+     space id2["X"]
+   end
+   block
+     id3["X"]
+   end
+```
+
+In the rendered image you can see the nameless blocks with a dashed border, in a real diagram they would be invisisble. 
+
+<img width="363" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/94253e49-3c7e-4282-8118-54170cd0d0e8">
+
+## Padding and border
+
+We need an intuitive way to specify if a block should have padding or not and it should have a border...
+
 ## classDef
 
 These statements should work in the same way as in flowcharts
