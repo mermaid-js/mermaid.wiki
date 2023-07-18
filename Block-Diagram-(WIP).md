@@ -5,8 +5,7 @@
 
 ```
 block
-  columns 1
-  block1[Block 1]
+  block1["Block 1"]
 ```
 
 ### Blocks next to each other
@@ -15,9 +14,8 @@ block
 
 ```
 block
-  columns 2
-  block1[Block 1]
-  block2[Block 2]
+  block1["Block 1"]
+  block2["Block 2"]
 ```
 
 ### Blocks in a column
@@ -27,8 +25,8 @@ block
 ```
 block
   columns 1
-  block1[Block 1]
-  block2[Block 2]
+  block1["Block 1"]
+  block2["Block 2"]
 ```
 ### Different widths
 
@@ -37,31 +35,32 @@ block
 ```
 block
   columns 1
-  block1[Block 1]
+  block1["Block 1"]
   
   block
-     columns 2
-     block2[Block 2]
-     block3[Block 3]
+     block2["Block 2"]
+     block3["Block 3"]
   end %% End the compound block
 ```
 
-### Arrows
+### Block Arrows
+
+This differs from regular edges
 
 <img width="455" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/1351fec0-71bf-43d8-bae2-4a8b444b1a12">
 
 ```
 block
   columns 3
-  block1[Block 1]
-  <==>
-  block2[Block 2]
+  block1["Block 1"]
+  <1,1>
+  block2["Block 2"]
 ```
 or (equivalent)
 ```
 block
   columns 3
-  block1[Block 1] <==>  block2[Block 2]
+  block1["Block 1"] <=1,1=>  block2["Block 2"]
 ```
 ### Vertical arrow
 
@@ -70,9 +69,9 @@ block
 ```
 block
   columns 1
-  block1[Block 1]
-  ^==v
-  block2[Block 2]
+  block1["Block 1"]
+  <=1,1=>
+  block2["Block 2"]
 ```
 
 ## Auto columns
