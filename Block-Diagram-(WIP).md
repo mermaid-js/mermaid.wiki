@@ -127,6 +127,7 @@ end
 
 `direction=TB`
 <img src="https://github.com/mermaid-js/mermaid/assets/2842432/5f939a8a-6220-4da8-91c5-4695689aef94" width=400/>
+
 `direction=LR`
 <img src="https://github.com/mermaid-js/mermaid/assets/2842432/ae3018b0-fe78-4b5e-b79b-383be80e4f71" width=400/>
 
@@ -163,40 +164,17 @@ The same graph with `direction LR`
 
 <img src="https://github.com/mermaid-js/mermaid/assets/2842432/cfc117d8-6c53-4ccc-a05f-ce00434a32f5" width=400/>
 
-
-## Referencing items
-
-Since this very graph is a tree sometimes it could be more convenient to reference specific items of that tree. So we could avoid conflicts if a block is having the descendants with the same components as another block
-
-```
-block-beta
-direction TB
-block row1
-  col1
-  col2
-  col3
-end
-block row2
-  col1
-  col2
-  col3
-  col1 --> row1:col2
-  col2 --> row1:col3
-end
-block row3
-  col1
-  col2
-  col3
-  col1 --> row2:col2
-  col2 --> row2:col3
-end
-```
-
-<img src="https://github.com/mermaid-js/mermaid/assets/2842432/baae4b7e-6f79-47e8-82b4-fe86cec08c28" width=400/>
-
 ## Width
 
-Not sure about width property. Perhaps this digit `3` shows that the width of that block equals to 3 columns:
+A block with a width attached will use multiple blocks. For instance:
+
+```
+block
+   A:2 B
+```
+
+<img width="452" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/86475ee9-7511-4205-9791-71c8d7023250">
+
 ```
 UserInterface("User Interface (WPF, HTML5/CSS3, Swing)"):3
 ```
