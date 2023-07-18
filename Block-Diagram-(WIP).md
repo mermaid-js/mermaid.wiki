@@ -89,3 +89,34 @@ block
   end
 end
 ```
+
+## Layout direction auto-change
+
+Layout direction for nested blocks must be switched automatically
+
+```
+block-beta
+direction TB
+
+block row1
+  col1
+  col2
+  col3
+end
+block row2
+  col1
+  col2
+  col3
+end
+block row3
+  col1
+  col2
+  col3
+end
+```
+
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/bf6f5c8a-d859-45d6-b947-e150d3d8bf33" width=400/>
+
+The same graph with `direction LR`
+
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/cfc117d8-6c53-4ccc-a05f-ce00434a32f5" width=400/>
