@@ -218,7 +218,7 @@ Sometimes you might want to insert an empty block that still use space. This can
 ```
 block
    block
-     spece:2 id1["X"]
+     space:2 id1["X"]
    end
    block
      space id2["X"]
