@@ -1,23 +1,23 @@
-## Which standard to use
+# Which standard to use
 
 https://www.w3.org/2001/06/blindfold/grammar
 We have a couple of standards and different notations, so we should probably support as many as we can at once
 
-## Expressions
+# Expressions
 
 Not commonly used but put in standard is EBNF
 ![sample](https://github.com/mermaid-js/mermaid/assets/2842432/c85ac872-af0c-42ca-842e-b8a4eadd8c19)
 
-## Normalizing or compressing tree
+# Normalizing or compressing tree
 
-### RR approach
+## RR approach
 
 Author of RR suggest to [reduce AST down to two operators](https://github.com/GuntherRademacher/rr/blame/master/src/main/resources/de/bottlecaps/railroad/xq/normalize-ast.xq#L1-L10).
 
 * alternative
 * one or more
 
-### RR Limitations
+## RR Limitations
 
 In RR `'a'+?` and `'a'?+` are effectively reduced to `'a'*`, and `('a'|)+` reduced to `('a'|)+` but stays as it is, although they are effectively the same. It seems that RR needs like 2 steps for that reduction. It also cannot compress `a|a*` although it obviously equals to `a*`
 
@@ -32,7 +32,7 @@ becomes
 ```
 bun
 
-### DB structure
+## DB structure
 
 Instead of parsing it down to a concatenation operator
 
@@ -54,7 +54,7 @@ c1 --> B
 c1 --> C
 ```
 
-### Concepts
+## Concepts
 
 I have not come to a conclusion yet, there are some cases in this implementation that are really tricky, but some, that are relatively simple are not processed.
 
@@ -70,7 +70,7 @@ May be it'll make something simpler, may be not. In that case we probably could 
 `x+` or `x|%r` - one or many 
 `x*` or `x|%e|%r` -  zero or many
 
-### Compression Rules
+## Compression Rules
 
 `uncompressed => compressed`
 
@@ -100,7 +100,7 @@ a | a* => a | a | %e | %r => a*
 a|(b|c) => a|b|c
 ```
 
-### Recursion and reduction
+## Recursion and reduction
 
 We need to 
 * eliminate recursion if possible
@@ -111,7 +111,7 @@ rule: 'a' rule | %e =>  rule: a*
 rule ::= 'a' rule | 'a' => rule: a+
 ```
 
-### Examples
+## Examples
 ```
 alt ::= a(b a)*
 ```
