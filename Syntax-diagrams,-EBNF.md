@@ -1,0 +1,124 @@
+## Which standard to use
+
+https://www.w3.org/2001/06/blindfold/grammar
+We have a couple of standards and different notations, so we should probably support as many as we can at once
+
+## Expressions
+
+Not commonly used but put in standard is EBNF
+![sample](https://github.com/mermaid-js/mermaid/assets/2842432/c85ac872-af0c-42ca-842e-b8a4eadd8c19)
+
+## Normalizing or compressing tree
+
+### RR approach
+
+Author of RR suggest to [reduce AST down to two operators](https://github.com/GuntherRademacher/rr/blame/master/src/main/resources/de/bottlecaps/railroad/xq/normalize-ast.xq#L1-L10).
+
+* alternative
+* one or more
+
+### RR Limitations
+
+In RR `'a'+?` and `'a'?+` are effectively reduced to `'a'*`, and `('a'|)+` reduced to `('a'|)+` but stays as it is, although they are effectively the same. It seems that RR needs like 2 steps for that reduction. It also cannot compress `a|a*` although it obviously equals to `a*`
+
+See the longer example:
+
+```
+rule ::= 'a'? 'b'+ 'c'* 'd'?+ 'e'?* 'f'+* ('g'|) ('h'|)+ ('i'|)* ('w'|)+* 'x' y 'z'
+```
+becomes
+```
+[rule]::= 'a'? 'b'+ 'c'* 'd'* 'e'* 'f'* 'g'? 'h'?+ 'i'?* 'w'?* 'x' [y] 'z'
+```
+bun
+
+### DB structure
+
+Instead of parsing it down to a concatenation operator
+
+```mermaid
+graph
+c1[,] --> A
+c2[,] --> B
+c2[,] --> C
+
+c1 --> c2
+
+```
+I would rather use
+```mermaid
+graph
+c1[,]
+c1 --> A
+c1 --> B
+c1 --> C
+```
+
+### Concepts
+
+I have not come to a conclusion yet, there are some cases in this implementation that are really tricky, but some, that are relatively simple are not processed.
+
+Currently I am trying to figure out, should "one or many" be a node or a "transition" just like empty transition.
+
+May be it'll make something simpler, may be not. In that case we probably could use only alternative, and definition representing "list of consequent terms and non terms".
+
+`%e` - epsilon, empty transition from the `start` state to the `end` state
+`%r` - repetition, empty transition from the `end` to the `start` state
+
+`x` or `1` - only one
+`x?` or `x|%e` - zero or one
+`x+` or `x|%r` - one or many 
+`x*` or `x|%e|%r` -  zero or many
+
+### Compression Rules
+
+`uncompressed => compressed`
+
+```
+a? => a | %e
+a+ => a | %r
+a* => a | %e | %r
+
+a?? => a | %e | %e => a?
+a?+ => a | %e | %r) => a*
+a?* => a | %e | %e | %r => a?
+
+a+? => a | %r | %e => a*
+a++ => a | %r | %r => a+
+a+* => a | %r | %r | %e => a*
+
+// because a* contains %e and %r it always produces a*
+a*? => a*
+a*+ => a*
+a** => a*
+
+a | a? => a | a | %e => a?
+a | a+ => a | a | %r => a+
+a | a* => a | a | %e | %r => a*
+
+(a) => a
+a|(b|c) => a|b|c
+```
+
+### Recursion and reduction
+
+We need to 
+* eliminate recursion if possible
+* apply left-reduction, search for common prefixes and suffixes in long rules e.g. `a b c d | a b` becomes `a b (c d)?`
+
+```
+rule: 'a' rule | %e =>  rule: a*
+rule ::= 'a' rule | 'a' => rule: a+
+```
+
+### Examples
+```
+alt ::= a(b a)*
+```
+![alt](https://github.com/mermaid-js/mermaid/assets/2842432/0318fecb-ed06-4455-8e79-dcf2b72c2b09)
+---
+
+```
+alt ::= a b c d | b | c d 
+```
+![alt](https://github.com/mermaid-js/mermaid/assets/2842432/d447af5c-ebe4-4c97-8d65-e909f9bf54fd)
