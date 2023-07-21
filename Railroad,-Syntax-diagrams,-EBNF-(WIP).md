@@ -1,11 +1,14 @@
 # Which standard to use
 
-https://www.w3.org/2001/06/blindfold/grammar
 We have a couple of standards and different notations, so we should probably support as many as we can at once
+
+- https://www.w3.org/2001/06/blindfold/grammar
+- [s026153_ISO_IEC_14977_1996(E)](https://standards.iso.org/ittf/PubliclyAvailableStandards/s026153_ISO_IEC_14977_1996(E).zip)
 
 # Expressions
 
-Not commonly used but put in standard is EBNF
+Not commonly used but put in standard is EBNF expressions
+
 ![sample](https://github.com/mermaid-js/mermaid/assets/2842432/c85ac872-af0c-42ca-842e-b8a4eadd8c19)
 
 # Normalizing or compressing tree
@@ -30,7 +33,7 @@ becomes
 ```
 [rule]::= 'a'? 'b'+ 'c'* 'd'* 'e'* 'f'* 'g'? 'h'?+ 'i'?* 'w'?* 'x' [y] 'z'
 ```
-bun
+but
 
 ## DB structure
 
