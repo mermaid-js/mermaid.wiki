@@ -46,8 +46,8 @@ c2[,] --> B
 c2[,] --> C
 
 c1 --> c2
-
 ```
+
 I would rather use
 ```mermaid
 graph
@@ -108,7 +108,7 @@ a | a* => a | a | %e | %r => a*
 ```
 
 Concatenation can unite its elements single element + quantifier
-``
+```
 a a? a => a a? a
 a a* a => a a+
 a a+ a => a a a+
