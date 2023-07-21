@@ -77,31 +77,64 @@ May be it'll make something simpler, may be not. In that case we probably could 
 
 `uncompressed => compressed`
 
+We can represent quantifiers as alternatives, or as alternatives with repetitions
 ```
 a? => a | %e
 a+ => a | %r
 a* => a | %e | %r
+```
 
-a?? => a | %e | %e => a?
-a?+ => a | %e | %r) => a*
-a?* => a | %e | %e | %r => a?
+Two quantifiers one after another does not meed being 'greedy' (like in regexp)
+```
+(a?)? => a | %e | %e => a?
+(a?)+ => a | %e | %r) => a*
+(a?)* => a | %e | %e | %r => a?
 
-a+? => a | %r | %e => a*
-a++ => a | %r | %r => a+
-a+* => a | %r | %r | %e => a*
+(a+)? => a | %r | %e => a*
+(a+)+ => a | %r | %r => a+
+(a+)* => a | %r | %r | %e => a*
 
 // because a* contains %e and %r it always produces a*
 a*? => a*
 a*+ => a*
 a** => a*
+```
 
+Alternatives can unite its elements
+```
 a | a? => a | a | %e => a?
 a | a+ => a | a | %r => a+
 a | a* => a | a | %e | %r => a*
+```
 
+Concatenation can unite its elements single element + quantifier
+``
+a a? a => a a? a
+a a* a => a a+
+a a+ a => a a a+
+```
+
+quantifier + quantifier
+```
+a? a? => a{0,2} # we do not support this
+a? a? => a? a?
+a? a+ => a? a+
+a? a* => (a|%e) (a|%e)* => a*
+a* a* => (a|%e)* (a|%e)* => a*
+a+ a+ => a a* a a* => a a+
+a+ a* => a*
+a* a+ => a*
+```
+
+Unwrap and unite alternatives
+```
 (a) => a
 a|(b|c) => a|b|c
 ```
+
+Common prefixes
+
+**TODO**
 
 ## Recursion and reduction
 
