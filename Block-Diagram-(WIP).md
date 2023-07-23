@@ -1,4 +1,4 @@
-**Syntax suggestion for layout (paperware)**
+## Syntax suggestion for layout (paperware)
 
 ### Simple block
 <img width="280" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/81217345-3e54-496e-a4d3-bf795e1d32f2">
@@ -95,13 +95,20 @@ Would render like this:
 
 <img width="398" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/705b11d0-3395-4955-aa92-8628a4258278">
 
-If nodes do not have overlapping the arrow would be between their centers
+If nodes do not have overlapping the arrow would be between their centers.
 
-<img src="https://github.com/mermaid-js/mermaid/assets/2842432/88e3af8d-c1d8-4f4b-bc82-54aa8b763a83" width=400 alt="arrow between centers"/>
+If nodes overlap then arrows must connect middles of overlapping parts
 
-If nodes overlap then arrows must be straight between middles of overlapping parts
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/88e3af8d-c1d8-4f4b-bc82-54aa8b763a83" height=250 alt="arrow between centers"/>
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/d0f1ab26-c5ff-4efc-8c73-d949f06cc8c3" height=250 alt="arrow between overlapping parts">
 
-<img src="https://github.com/mermaid-js/mermaid/assets/2842432/d0f1ab26-c5ff-4efc-8c73-d949f06cc8c3" width=400 alt="arrow between overlapping parts">
+## Combined edges / Block arrows
+
+In some cases an edge can take size of the whole block
+
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/bf051251-f56a-487b-865b-cf91c75e05d8" height=250 />
+
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/6551c7e2-50e7-4a0f-adbc-a6672a96e0d2" height=250 />
 
 ## Auto columns
 
@@ -143,7 +150,6 @@ block
   client <= 1,1 => admin
 end
 ```
-
 
 `direction=TB`
 
