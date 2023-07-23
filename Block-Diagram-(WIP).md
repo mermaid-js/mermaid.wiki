@@ -95,6 +95,13 @@ Would render like this:
 
 <img width="398" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/705b11d0-3395-4955-aa92-8628a4258278">
 
+If nodes do not have overlapping the arrow would be between their centers
+
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/88e3af8d-c1d8-4f4b-bc82-54aa8b763a83" width=400 alt="arrow between centers"/>
+
+If nodes overlap then arrows must be straight between middles of overlapping parts
+
+<img src="https://github.com/mermaid-js/mermaid/assets/2842432/d0f1ab26-c5ff-4efc-8c73-d949f06cc8c3" width=400 alt="arrow between overlapping parts">
 
 ## Auto columns
 
@@ -139,9 +146,11 @@ end
 
 
 `direction=TB`
+
 <img src="https://github.com/mermaid-js/mermaid/assets/2842432/5f939a8a-6220-4da8-91c5-4695689aef94" width=400/>
 
 `direction=LR`
+
 <img src="https://github.com/mermaid-js/mermaid/assets/2842432/ae3018b0-fe78-4b5e-b79b-383be80e4f71" width=400/>
 
 Direction is inspired by `dot` language as well as `flex-direction` attribute.
@@ -186,9 +195,7 @@ block
    A:2 B
 ```
 
-
 <img width="452" alt="image" src="https://github.com/mermaid-js/mermaid/assets/5837277/86475ee9-7511-4205-9791-71c8d7023250">
-
 
 If you have discrepancies the missing blocks are empty. For instance in the following block diagram you have full width block followed with another row with one block, B, using 2/3 of the width:
 ```
