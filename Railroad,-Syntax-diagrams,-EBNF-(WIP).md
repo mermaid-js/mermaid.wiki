@@ -1,3 +1,5 @@
+This is a collection of what was discussed [here](https://github.com/mermaid-js/mermaid/issues/4252)
+
 # Which standard to use
 
 We have a couple of standards and different notations, so we should probably support as many as we can at once
