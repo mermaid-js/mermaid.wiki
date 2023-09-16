@@ -8,10 +8,12 @@ We have a couple of standards and different notations, so we should probably sup
 *support expressions*
 ![sample](https://github.com/mermaid-js/mermaid/assets/2842432/c85ac872-af0c-42ca-842e-b8a4eadd8c19)
 
-# Alternatives
+# Alternatives and tools
 
 - https://github.com/jacquev6/DrawGrammar
 - https://github.com/GuntherRademacher/rr
+
+Ready image builder https://www.npmjs.com/package/railroad-diagrams
 
 ## DrawGrammar Limitations
 
