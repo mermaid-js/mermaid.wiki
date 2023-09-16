@@ -5,11 +5,23 @@ We have a couple of standards and different notations, so we should probably sup
 - https://www.w3.org/2001/06/blindfold/grammar
 - [s026153_ISO_IEC_14977_1996(E)](https://standards.iso.org/ittf/PubliclyAvailableStandards/s026153_ISO_IEC_14977_1996(E).zip)
 
-# Expressions
-
-Not commonly used but put in standard is EBNF expressions
-
+*support expressions*
 ![sample](https://github.com/mermaid-js/mermaid/assets/2842432/c85ac872-af0c-42ca-842e-b8a4eadd8c19)
+
+# Alternatives
+
+- https://github.com/jacquev6/DrawGrammar
+- https://github.com/GuntherRademacher/rr
+
+## DrawGrammar Limitations
+
+It does not perform left-reduction 
+
+## RR Limitations
+
+In RR `'a'+?` and `'a'?+` are effectively reduced to `'a'*`, and `('a'|)+` reduced to `('a'|)+` but not to the `'a'*`, although they are effectively the same. It seems that RR needs like 2 steps for that reduction.
+
+It also cannot compress `a|a*` although it obviously equals to `a+`
 
 # Normalizing or compressing tree
 
@@ -20,10 +32,6 @@ Author of RR suggest to [reduce AST down to two operators](https://github.com/Gu
 * alternative
 * one or more
 
-## RR Limitations
-
-In RR `'a'+?` and `'a'?+` are effectively reduced to `'a'*`, and `('a'|)+` reduced to `('a'|)+` but stays as it is, although they are effectively the same. It seems that RR needs like 2 steps for that reduction. It also cannot compress `a|a*` although it obviously equals to `a*`
-
 See the longer example:
 
 ```
@@ -33,7 +41,6 @@ becomes
 ```
 [rule]::= 'a'? 'b'+ 'c'* 'd'* 'e'* 'f'* 'g'? 'h'?+ 'i'?* 'w'?* 'x' [y] 'z'
 ```
-but
 
 ## DB structure
 
