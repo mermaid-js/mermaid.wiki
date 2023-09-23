@@ -1,19 +1,24 @@
-This is a collection of what was discussed [here](https://github.com/mermaid-js/mermaid/issues/4252)
+This is an extension and partially a compilation of what has been discussed [here](https://github.com/mermaid-js/mermaid/issues/4252)
 
-# Which standard to use
-
-We have a couple of standards and different notations, so we should probably support as many as we can at once
-
-- https://www.w3.org/2001/06/blindfold/grammar
-- [s026153_ISO_IEC_14977_1996(E)](https://standards.iso.org/ittf/PubliclyAvailableStandards/s026153_ISO_IEC_14977_1996(E).zip)
-
-*support expressions*
-![sample](https://github.com/mermaid-js/mermaid/assets/2842432/c85ac872-af0c-42ca-842e-b8a4eadd8c19)
+We would like to add diagrams displaying syntax structure by parsing formal grammar definitions.
 
 # Alternatives and tools
 
-- https://github.com/jacquev6/DrawGrammar
-- https://github.com/GuntherRademacher/rr
+The idea is not new, there are many different tools and alternatives
+
+| Kind | Live | Source code |
+|---|---|---|
+| Visualizer | https://github.com/jacquev6/DrawGrammar |
+| Visualizer | https://github.com/GuntherRademacher/rr |
+| Visualizer | http://dotnet.jku.at/applications/visualizer/ | |
+| Parser | https://www.icosaedro.it/bnf_chk/ |
+
+# Which standard to use
+
+We have a couple of standards and different notations out there, so we should probably support as many as we can at once
+
+- https://www.w3.org/2001/06/blindfold/grammar
+- [s026153_ISO_IEC_14977_1996(E)](https://standards.iso.org/ittf/PubliclyAvailableStandards/s026153_ISO_IEC_14977_1996(E).zip)
 
 Ready image builder https://www.npmjs.com/package/railroad-diagrams
 
