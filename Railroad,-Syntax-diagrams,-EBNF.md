@@ -6,12 +6,13 @@ We would like to add diagrams displaying syntax structure by parsing formal gram
 
 The idea is not new, there are many different tools and alternatives
 
-| Kind | Live | Source code |
+| Kind | Source code or link to the page | Live |
 |---|---|---|
-| Visualizer | https://github.com/jacquev6/DrawGrammar |
-| Visualizer | https://github.com/GuntherRademacher/rr |
+| Visualizer | https://github.com/jacquev6/DrawGrammar | https://jacquev6.github.io/DrawGrammar/ |
+| Visualizer | https://github.com/GuntherRademacher/rr | https://bottlecaps.de/rr/ui |
 | Visualizer | http://dotnet.jku.at/applications/visualizer/ | |
-| Parser | https://www.icosaedro.it/bnf_chk/ |
+| Parser | https://www.icosaedro.it/bnf_chk/ | |
+| Renderer | https://www.npmjs.com/package/railroad-diagrams | |
 
 # Which standard to use
 
@@ -20,19 +21,44 @@ We have a couple of standards and different notations out there, so we should pr
 - https://www.w3.org/2001/06/blindfold/grammar
 - [s026153_ISO_IEC_14977_1996(E)](https://standards.iso.org/ittf/PubliclyAvailableStandards/s026153_ISO_IEC_14977_1996(E).zip)
 
-Ready image builder https://www.npmjs.com/package/railroad-diagrams
+# Limitations
 
-## DrawGrammar Limitations
+## DrawGrammar
 
 It does not perform left-reduction 
 
-## RR Limitations
+## RR
 
 In RR `'a'+?` and `'a'?+` are effectively reduced to `'a'*`, and `('a'|)+` reduced to `('a'|)+` but not to the `'a'*`, although they are effectively the same. It seems that RR needs like 2 steps for that reduction.
 
 It also cannot compress `a|a*` although it obviously equals to `a+`
 
-# Normalizing or compressing tree
+# Concepts
+
+## AST
+
+Instead of binary concatenation operator
+
+```mermaid
+graph
+c1[,] --> A
+c2[,] --> B
+c2[,] --> C
+
+c1 --> c2
+```
+
+Lets use multiple operands
+
+```mermaid
+graph
+c1[,]
+c1 --> A
+c1 --> B
+c1 --> C
+```
+
+# Normalizing and compressing diagram
 
 ## RR approach
 
@@ -51,29 +77,7 @@ becomes
 [rule]::= 'a'? 'b'+ 'c'* 'd'* 'e'* 'f'* 'g'? 'h'?+ 'i'?* 'w'?* 'x' [y] 'z'
 ```
 
-## DB structure
-
-Instead of parsing it down to a concatenation operator
-
-```mermaid
-graph
-c1[,] --> A
-c2[,] --> B
-c2[,] --> C
-
-c1 --> c2
-```
-
-I would rather use
-```mermaid
-graph
-c1[,]
-c1 --> A
-c1 --> B
-c1 --> C
-```
-
-## Concepts
+## How to represent repetitions
 
 I have not come to a conclusion yet, there are some cases in this implementation that are really tricky, but some, that are relatively simple are not processed.
 
