@@ -142,8 +142,8 @@ a? a+ => a? a+
 a? a* => (a|%e) (a|%e)* => a*
 a* a* => (a|%e)* (a|%e)* => a*
 a+ a+ => a a* a a* => a a+
-a+ a* => a*
-a* a+ => a*
+a+ a* => a+
+a* a+ => a+
 ```
 
 Unwrap and unite alternatives
